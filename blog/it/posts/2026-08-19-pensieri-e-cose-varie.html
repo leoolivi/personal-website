@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- questi 4 meta tag sono letti da build.js: compilali e basta -->
+<meta name="post-title" content="Pensieri e cose varie">
+<meta name="post-date" content="2026-08-19">
+<meta name="post-tags" content="pensieri">
+<meta name="post-draft" content="true">
+<meta name="post-excerpt" content="Una carrellata di pensieri di oggi">
+
+<title>Pensieri e cose varie — devlog</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="post-body">
+    <h1>Pensieri e cose varie</h1>
+    <p class="post-meta">2026-08-19</p>
+    <p>
+      Vi capita mai di dover scrivere un po' di roba che vi passa per la testa? <br>
+      Vi butto qua sotto una carrellata di pensieri di oggi. 
+    </p>
+
+    <h2>Sindrome dell'Impostore</h2>
+
+    <p>
+      Sto lavorando a un progetto lavorativo per un azienda che mi sta facendo crescere molto in questi giorni. 
+      Si tratta di un gestionale presenze e calcolo costi con client desktop e mobile. 
+      Un idea abbastanza espandibile in termini di funzionalità che mi sta mettendo alla prova sotto tanti punti di vista. <br><br>
+      Ho comprato un abbonamento a claude pro e devo dire originariamente avevo tanti buoni propositi. 
+      Ero partito nella prima settimana di setup senza abbonamento. Ho deciso per questo progetto di adottare un nuovo stack in via di acquisizione: mi sento abbastanza skillato come programmatore e penso di riuscire ad adottare roba nuova. 
+      Fondamentalmente inizio il progetto a mano scrivo classi e servizi, distinguo i vari layer e seguo in linea di massima i principi SOLID e creo un bel punto di partenza. 
+      Per contesto lo stack è React+React Native+Expo+Hono+Drizzle+Clerk+Postgres, chiaramente studiato per tenere i costi di infra a 0 e per essere scalabile. 
+      Poi inizio ad usare devin nella sua versione gratuita per fargli fare alcuni task ripetitivi e noiosi. Come ad esempio seguendo la logica dei miei servizi/endpoint di riscrivere lo stesso format per entità/casi diversi. 
+      Mi sentivo molto bravo perché l'AI copiava il mio lavoro ripetendolo e applicando piccole modifiche. Ogni tanto discutevo su come avrei potuto strutturare una determinata parte ma la cosa rimaneva a un livello abbastanza normale.<br>
+      Il problema è arrivato quando ho comprato Claude Pro. La mia idea era la seguente: ho pagato 20$ quindi devo sfruttare fino all'ultimo token questo stramaledetto abbonamento. 
+      Mi ero studiato che ogni giorno dovevo usare circa il 14% del limite settimanale ma siccome si resetta di venerdi se nel weekend non lo uso ho a disposizione il 20% ogni giorno. 
+      Non avevo però fatto i conti con la velocità di questi modelli infatti io non sono una spada nel frontend e devo comunque fare pratica sul backend, solo che spendendo molto tempo a pianificare task per claude mi rimaneva poco tempo per scrivere codice a mano, fare review e fare tutte quelle cose che un programmatore sa fare. 
+      Mi sentivo quasi un vibe coder ma il codice manteneva una buona qualità perché comunque ho dato un occhiata e il codice non sembra male. <br><br>
+      C'è anche da dire che questo progetto è per soli 30 dipendenti che comunque ne faranno un uso molto normale, principalmente serve creare una UI semplice e user friendly viste le scarse capacità informatiche dei dipendenti.
+      Però visti i costi e i rendimenti di queste applicazioni si è affacciata l' idea di venderla, perciò dalla prima riga di codice l' ho impostato per essere altamente scalabile. Da lunedì ho usato poco il piano di claude e mi sento un po' in colpa, ma alla fine ho scritto un bel po di codice a mano e di questo sono soddisfatto. 
+      Devo trovare una quadra: da un lato questi modelli accellerano molto lo sviluppo ma dall' altro scrivono codice molto complesso in cui a volte si nascondono bug insidiosi e per di più mi levano ore di esperienza che potrei fare scrivendo a mano. Per esempio avevo dato a claude un task di scrittura di un servizio di notifiche e mi ha messo tra i metodi del servizio anche dei metodi che recuperavano id utente, e questa è una chiara violazione del principio SRP. Cose del genere. Ora vorrei dargli un batch di task da fare che so già fare cosi recupero un po di token perduti
+    </p>
+
+
+
+    <a class="back" href="../index.html">← torna all'indice</a>
+  </div>
+</body>
+</html>

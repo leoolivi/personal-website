@@ -1,0 +1,8 @@
+{
+  "name": "blog",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "build:templates": "node build.js templates"
+  }
+}
