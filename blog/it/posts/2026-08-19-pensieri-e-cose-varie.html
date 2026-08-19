@@ -30,93 +30,148 @@
     <h1>Pensieri e cose varie</h1>
     <p class="post-meta">2026-08-19</p>
     <p>
-      Vi capita mai di dover scrivere un po' di roba che vi passa per la testa? <br>
-      Vi butto qua sotto una carrellata di pensieri di oggi. 
+      Vi capita mai di dover scrivere un po' di roba che vi passa per la testa?
+      Vi butto qua sotto una carrellata di pensieri di oggi.
     </p>
 
     <h2>Sindrome dell'Impostore</h2>
 
     <p>
-      Sto lavorando a un progetto lavorativo per un azienda che mi sta facendo crescere molto in questi giorni. 
-      Si tratta di un gestionale presenze e calcolo costi con client desktop e mobile. 
-      Un idea abbastanza espandibile in termini di funzionalità che mi sta mettendo alla prova sotto tanti punti di vista. <br><br>
-      Ho comprato un abbonamento a claude pro e devo dire originariamente avevo tanti buoni propositi. 
-      Ero partito nella prima settimana di setup senza abbonamento. Ho deciso per questo progetto di adottare un nuovo stack in via di acquisizione. 
-      <br><br>
+      Sto lavorando a un progetto per un'azienda che mi sta facendo crescere molto in questi giorni.
+      Si tratta di un gestionale presenze e calcolo costi con client desktop e mobile.
+      Un'idea abbastanza espandibile in termini di funzionalità, che mi sta mettendo alla prova sotto tanti punti di vista.
+    </p>
+
+    <p>
+      Ho comprato un abbonamento a Claude Pro e devo dire che originariamente avevo tanti buoni propositi.
+      Ero partito nella prima settimana di setup senza abbonamento. Per questo progetto ho deciso di adottare un nuovo stack in via di acquisizione.
     </p>
 
     <p>Per contesto lo stack è:</p>
     <ul>
-      <li>React (hostato su vercel)</li>
+      <li>React (hostato su Vercel)</li>
       <li>React Native + Expo</li>
       <li>Hono (hostato su Cloudflare Workers)</li>
       <li>Drizzle ORM</li>
       <li>Clerk Auth</li>
       <li>Postgres (hostato su Neon)</li>
     </ul>
-    
+
     <p>
-      Questo stack è chiaramente studiato per tenere i costi di infra a 0 e per essere scalabile. Non conosco nulla di questi tool se non l'unica cosa che li accomuna cioè il Typescript. 
-      <br><br>
+      Questo stack è chiaramente studiato per tenere i costi di infra a zero e per essere scalabile.
+      Non conosco nulla di questi tool, se non l'unica cosa che li accomuna, cioè il Typescript.
+    </p>
 
-      Mi sento abbastanza skillato come programmatore e penso di riuscire ad adottare roba nuova. 
-      Fondamentalmente ho iniziato il progetto a mano, scritto classi e servizi puliti e creato una distinzione marcata tre i vari layer. 
-      Ho anche cercato di produrre un codice che segue in linea di massima i principi SOLID e quindi mi trovavo con un bel punto di partenza. 
-      Poi ho iniziato ad usare devin nella sua versione gratuita per fargli fare alcuni <strong>task ripetitivi e noiosi</strong>. Ad esempio gli ho chiesto di scrivere nuovi endpoint e servizi sulla base di quelli esistenti fatti da me.
-      Mi sentivo molto bravo nel gestire la situazione perché <em>l'AI copiava il mio lavoro ripetendolo e applicando piccole modifiche</em>. Ogni tanto discutevo su come avrei potuto strutturare una determinata parte ma la cosa rimaneva a un livello abbastanza normale.<br><br>
+    <p>
+      Mi sento abbastanza skillato come programmatore e penso di riuscire ad adottare roba nuova.
+      Fondamentalmente ho iniziato il progetto a mano, scritto classi e servizi puliti, e creato una distinzione marcata tra i vari layer.
+      Ho anche cercato di produrre un codice che segue in linea di massima i principi SOLID, e quindi mi trovavo con un bel punto di partenza.
+    </p>
 
+    <p>
+      Poi ho iniziato ad usare Devin nella sua versione gratuita per fargli fare alcuni <strong>task ripetitivi e noiosi</strong>.
+      Ad esempio gli ho chiesto di scrivere nuovi endpoint e servizi sulla base di quelli esistenti fatti da me.
+      Mi sentivo molto bravo nel gestire la situazione, perché <em>l'AI copiava il mio lavoro ripetendolo e applicando piccole modifiche</em>.
+      Ogni tanto discutevo su come avrei potuto strutturare una determinata parte, ma la cosa rimaneva a un livello abbastanza normale.
+    </p>
 
-      Il problema è arrivato quando ho comprato Claude Pro. La mia idea era la seguente: <em>ho pagato 20$ quindi devo sfruttare fino all'ultimo token questo stramaledetto abbonamento</em>. 
-      Mi ero studiato che ogni giorno dovevo usare circa il 14% del limite settimanale ma siccome si reimposta di venerdi se nel weekend non lo uso ho a disposizione il 20% ogni giorno. 
-      Non avevo però fatto i conti con la velocità di questi modelli infatti io non sono una spada nel frontend e devo comunque fare pratica sul backend, solo che spendendo molto tempo a pianificare task per claude mi rimaneva poco tempo per scrivere codice a mano, fare review e fare tutte quelle cose che un programmatore sa fare. 
-      Mi sentivo quasi un vibe coder ma il codice manteneva una buona qualità perché comunque avevo notato che il codice non era male considerando anche il mio contributo iniziale.<br><br>
-      Diciamo che il mio più grande rammarico è stato lasciarlo progettare sistema per far funzionare l'app offline con un db sqlite e l'enpoint api per push e pull. Il codice che ha scritto l'ho capito e va bene ma avrei voluto farlo da zero.
-      Poi ho un attimo capito che dovevo rallentare. Da lunedì ho usato poco il piano di claude e mi sento un po' in colpa, ma alla fine ho scritto un bel po di codice a mano e di questo sono soddisfatto. 
-      Devo trovare una quadra: da un lato questi modelli accellerano molto lo sviluppo ma dall' altro scrivono codice molto complesso in cui a volte si nascondono bug insidiosi e per di più mi levano ore di esperienza che potrei fare scrivendo a mano. Per esempio avevo dato a claude un task di scrittura di un servizio di notifiche e mi ha messo tra i metodi del servizio anche dei metodi che recuperavano id utente, e questa è una chiara violazione del principio SRP. 
-      Cose del genere. Ora gli sto dando un batch di task noiose e che già so fare cosi da farlo lavorare senza toccare le parti che farò io a mano. <br><br>
+    <p>
+      Il problema è arrivato quando ho comprato Claude Pro. La mia idea era la seguente: <em>ho pagato 20$, quindi devo sfruttare fino all'ultimo token questo stramaledetto abbonamento</em>.
+      Mi ero studiato che ogni giorno dovevo usare circa il 14% del limite settimanale, ma siccome si reimposta di venerdì, se nel weekend non lo uso ho a disposizione il 20% ogni giorno.
+    </p>
 
-      Fondamentalmente il mio problema sta nel fatto programmo principalmente per passione ma voglio sfruttarla anche per generare soldi facendo quello che mi piace. 
-      Se inizio un progetto a volte non lo finisco perché magari mi annoio oppure sento di perdere tempo perché non produrrà soldi o non mi porterà conoscenza utile. 
+    <p>
+      Non avevo però fatto i conti con la velocità di questi modelli. Io non sono una spada nel frontend e devo comunque fare pratica sul backend, solo che spendendo molto tempo a pianificare task per Claude mi rimaneva poco tempo per scrivere codice a mano, fare review e fare tutte quelle cose che un programmatore sa fare.
+      Mi sentivo quasi un vibe coder, ma il codice manteneva una buona qualità, perché comunque avevo notato che non era male considerando anche il mio contributo iniziale.
+    </p>
+
+    <p>
+      Diciamo che il mio più grande rammarico è stato lasciargli progettare il sistema per far funzionare l'app offline, con un db SQLite e l'endpoint API per push e pull.
+      Il codice che ha scritto l'ho capito e va bene, ma avrei voluto farlo da zero.
+    </p>
+
+    <p>
+      Poi a un certo punto ho capito che dovevo rallentare. Da lunedì ho usato poco il piano di Claude e mi sento un po' in colpa, ma alla fine ho scritto un bel po' di codice a mano e di questo sono soddisfatto.
+      Devo trovare una quadra: da un lato questi modelli accelerano molto lo sviluppo, ma dall'altro scrivono codice molto complesso in cui a volte si nascondono bug insidiosi, e per di più mi levano ore di esperienza che potrei fare scrivendo a mano.
+    </p>
+
+    <p>
+      Per esempio avevo dato a Claude un task di scrittura di un servizio di notifiche, e mi ha messo tra i metodi del servizio anche dei metodi che recuperavano id utente: una chiara violazione del principio SRP.
+      Piccole violazioni che da solo non avrei fatto. Ora gli sto dando un batch di task noiosi che già so fare, così da farlo lavorare senza toccare le parti che farò io a mano.
+    </p>
+
+    <p>
+      Fondamentalmente il mio problema sta nel fatto che programmo principalmente per passione, ma voglio sfruttarla anche per generare soldi facendo quello che mi piace.
+      Se inizio un progetto a volte non lo finisco, perché magari mi annoio, oppure sento di perdere tempo perché non produrrà soldi o non mi porterà conoscenza utile.
     </p>
 
     <h2>Un ultimo mese di libertà...</h2>
 
     <p>
-      La cosa bella del fatto che sono in vacanza è che ho tutto il tempo libero dalla scuola per dedicarmi a tante cose insieme. 
-      Posso lavorare a progetti, fare attività fisica, uscire con gli amici, dedicarmi ad altre passioni, senza dovermi preoccupare della scuola. <br><br>
+      La cosa bella del fatto che sono in vacanza è che ho tutto il tempo libero dalla scuola per dedicarmi a tante cose insieme.
+      Posso lavorare a progetti, fare attività fisica, uscire con gli amici, dedicarmi ad altre passioni, senza dovermi preoccupare della scuola.
+    </p>
 
-      Per inciso non sono uno che odia la scuola nel senso proprio della frase. Sono uno a cui piace studiare tutto. Semplicemente odio il sistema scolastico italiano. 
-      É lento e vecchio e molti professori non sanno fare il loro lavoro. Quasi tutto quello che mi insegnano loro in 1/2h sono cose che potrei imparare da solo in 10min. 
-      Spesso rimaniamo sullo stesso concetto per tutta l'ora e la stragrande maggioranza non sa gestire la classe. Mi da fastidio perché non vedo il perché dovrei buttare il mio tempo.
-      Eppure faccio un Istituto Tecnico pieno di materie interessanti. Ho anche pensato all'Homeschooling ma non viene vista di buon occhio.
-      Probabilmente quello che farò è uscire in IV anno facendolo accorpato col V. Almeno ho 1 anno extra da dedicare all'università o corsi, oppure semplicemente per cercarmi un lavoro.
-      So già a cosa starà pensando la maggioranza di voi: sono un saputello che pensa di sapere tutto ma in realtà non sa nulla. Il problema è che praticamente senza aprire libro sono uscito con una pagella quasi perfetta (e spero abbiate capito a cosa mi riferisco)<br><br>
-      
-      Comunque, tornando a noi quando ricomincierà la scuola cercherò di ottimizzare i tempi. Se l'anno scorso che avevo le materie del biennio non ho avuto problemi quest' anno con materie di indirizzo dove molte le conosco già dovrebbe essere una passeggiata.
+    <p>
+      Per inciso, non sono uno che odia la scuola nel senso proprio della frase. Sono uno a cui piace studiare tutto. Semplicemente odio il sistema scolastico italiano.
+      È lento e vecchio, e molti professori non sanno fare il loro lavoro. Quasi tutto quello che mi insegnano loro in un'ora e mezza sono cose che potrei imparare da solo in dieci minuti.
+      Spesso rimaniamo sullo stesso concetto per tutta l'ora, e la stragrande maggioranza non sa gestire la classe. Mi dà fastidio, perché non vedo il perché dovrei buttare il mio tempo.
+    </p>
+
+    <p>
+      Eppure faccio un Istituto Tecnico pieno di materie interessanti. Ho anche pensato all'homeschooling, ma non viene visto di buon occhio.
+      Probabilmente quello che farò è uscire in IV anno facendolo accorpato col V. Almeno avrò un anno extra da dedicare all'università o a dei corsi, oppure semplicemente per cercarmi un lavoro.
+    </p>
+
+    <p>
+      So già a cosa starà pensando la maggioranza di voi: sono un saputello che pensa di sapere tutto, ma in realtà non sa nulla.
+      Il problema è che praticamente senza aprire un libro sono uscito con una pagella quasi perfetta (e spero abbiate capito a cosa mi riferisco).
+    </p>
+
+    <p>
+      Comunque, tornando a noi: quando ricomincerà la scuola cercherò di ottimizzare i tempi.
+      Se l'anno scorso, con le materie del biennio, non ho avuto problemi, quest'anno con materie di indirizzo — molte delle quali conosco già — dovrebbe essere una passeggiata.
       Speriamo che i professori sappiano farmi divertire.
     </p>
 
-    <h2>
-      Codice Low Level, progetti personali e ML
-    </h2>
+    <h2>Codice low level, progetti personali e ML</h2>
 
     <p>
-      Tra le tante cose durante questi giorni sto un po' sentendo la mancanza di un progetto più per imparare. Mi spiego meglio. 
-      Sono molto contento di questo in cui sono ma mi piacerebbe cimentarmi in un progetto low level in linguaggi tipo c++ o rust per testare le mie competenze più low level. 
-      In generale sento questo bisogno primo per divertimento personale e secondo perché è una competenza che si sta perdendo. 
-      Anche il lavorare a mano sul frontend (che odio e ritengo inutile) mi piacerebbe per vedere cosa combino da solo.
-      Poi avete presente quando poco fa vi ho detto della parte sincronizzazione dell'app che ho lasciato fare a claude? Ecco vorrei provare a rifarla da solo su un progetto molto più semplice che non ha la pressione del risultato e non servirà a nulla se non a farmi provare a fare questa cosa.
-      Devo anche consolidare le mie skill di typescript più nel lato backend. Sto cercando di sfruttare i weekend in cui non lavoro al Gestionale per godermi un po' questi piccoli progettini e staccarmi dall'AI. <br><br>
-
-      Diciamo che per ora sulla mia roadmap c'è questo progettino per la sync offline ma la mia mente è in continuo movimento. Ad esempio mi piacerebbe fare qualcosa di basso basso livello in c/c++ o rust. 
-      Tipo un websocket, una vpn, un redis clone, o qualcosa del genere. Però devo prima spendere tempo studiando i linguaggi. Poi un ultima cosa che vorrei raggiungere ma ci devo arrivare per gradi è il Machine Learning.
-      Vorrei prendere un modello e modificarlo o crearne di miei. Potrei iniziare a farlo ora visto che conosco python ma penso che per arrivare a quel punto mi serve prima una buona comprensione di tutta la matematica che ci sta dietro.
-      Ogni tanto mi metto li a fare un pezzettino. Ad esempio ho iniziato con funzioni, equazioni esponenziali e poi logaritmiche. Ora stavo vedendo sin, cos e tan e le basi di trigonometria. 
-      Poi il prossimo step comprende Limiti (già li conosco bene ma voglio approfondirli ancora) e Calcolo Differenziale. Poi dopo farò calcolo integrale e algebra lineare.
-      Spero che dopo aver coperto tutta questa roba decentemente potrò finalmente capire i paper scientifici dietro al ML e anche le architetture dei modelli. 
-      Anche perché la vera innovazione secondo alcuni sta nel semplice ML che trasforma modelli simpatici in vere soluzioni ai problemi.
+      Tra le tante cose, in questi giorni sento un po' la mancanza di un progetto più orientato all'imparare. Mi spiego meglio.
+      Sono molto contento di quello a cui sto lavorando, ma mi piacerebbe cimentarmi in un progetto low level in linguaggi tipo C++ o Rust, per testare le mie competenze più basso livello.
+      Sento questo bisogno prima di tutto per divertimento personale, e poi perché è una competenza che si sta perdendo.
     </p>
 
+    <p>
+      Anche lavorare a mano sul frontend — che odio e ritengo inutile — mi piacerebbe, per vedere cosa combino da solo.
+      Poi, avete presente quando poco fa vi ho detto della parte di sincronizzazione dell'app che ho lasciato fare a Claude? Ecco, vorrei provare a rifarla da solo su un progetto molto più semplice, che non ha la pressione del risultato e non servirà a nulla se non a farmi provare questa cosa.
+    </p>
+
+    <p>
+      Devo anche consolidare le mie skill di Typescript più sul lato backend.
+      Sto cercando di sfruttare i weekend in cui non lavoro al gestionale per godermi un po' questi piccoli progetti e staccarmi dall'AI.
+    </p>
+
+    <p>
+      Per ora sulla mia roadmap c'è questo progettino per la sync offline, ma la mia mente è in continuo movimento: mi piacerebbe fare qualcosa di basso livello in C/C++ o Rust, tipo un websocket, una VPN, un clone di Redis, o qualcosa del genere.
+      Però devo prima spendere tempo studiando i linguaggi.
+    </p>
+
+    <p>
+      Un'ultima cosa che vorrei raggiungere, ma a cui devo arrivare per gradi, è il Machine Learning. Vorrei prendere un modello e modificarlo, o crearne di miei.
+      Potrei iniziare a farlo ora, visto che conosco Python, ma penso che per arrivare a quel punto mi serva prima una buona comprensione di tutta la matematica che ci sta dietro. Finora ho coperto o sto coprendo:
+    </p>
+    <ul>
+      <li>Funzioni ed equazioni esponenziali e logaritmiche</li>
+      <li>Trigonometria (sin, cos, tan)</li>
+      <li>Limiti (che già conosco bene, ma voglio approfondire)</li>
+      <li>Calcolo differenziale — prossimo step</li>
+      <li>Calcolo integrale e algebra lineare — dopo</li>
+    </ul>
+    <p>
+      Spero che dopo aver coperto tutta questa roba decentemente potrò finalmente capire i paper scientifici dietro al ML e anche le architetture dei modelli.
+      Anche perché, secondo alcuni, la vera innovazione sta proprio nel semplice ML che trasforma modelli simpatici in vere soluzioni ai problemi.
+    </p>
 
     <a class="back" href="/blog/it/index.html">← torna all'indice</a>
     <a href="#" id="theme-toggle" style="margin-left:12px;">light</a>

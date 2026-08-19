@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.documentElement.dataset.theme = t;
+  } catch(e){}
+})();
+</script>
+
+<!-- questi 4 meta tag sono letti da build.js: compilali e basta -->
+<meta name="post-title" content="Scattered thoughts">
+<meta name="post-date" content="2026-08-19">
+<meta name="post-tags" content="thoughts">
+<meta name="post-draft" content="false">
+<meta name="post-excerpt" content="A round-up of today's thoughts">
+
+<title>Scattered thoughts — devlog</title>
+<link rel="stylesheet" href="/blog/style.css">
+</head>
+<body>
+  <div class="post-body">
+    <h1>Scattered thoughts</h1>
+    <p class="post-meta">2026-08-19</p>
+    <p>
+      Do you ever feel the need to just write down whatever's on your mind?
+      Here's a round-up of today's thoughts.
+    </p>
+
+    <h2>Impostor syndrome</h2>
+
+    <p>
+      I'm working on a project for a company that has been pushing me to grow a great deal these past few weeks.
+      It's a workforce-management and cost-calculation system, with both a desktop and a mobile client.
+      A fairly expandable concept in terms of features, one that has been testing me on several fronts.
+    </p>
+
+    <p>
+      I took out a Claude Pro subscription, and I'll admit I started out with the best of intentions.
+      I'd begun the setup in the first week without any subscription at all. For this project I decided to try a new stack I'd been meaning to learn.
+    </p>
+
+    <p>For context, the stack is:</p>
+    <ul>
+      <li>React (hosted on Vercel)</li>
+      <li>React Native + Expo</li>
+      <li>Hono (hosted on Cloudflare Workers)</li>
+      <li>Drizzle ORM</li>
+      <li>Clerk Auth</li>
+      <li>Postgres (hosted on Neon)</li>
+    </ul>
+
+    <p>
+      This stack is clearly designed to keep infrastructure costs at zero while remaining scalable.
+      I knew almost nothing about any of these tools, aside from the one thing they have in common: Typescript.
+    </p>
+
+    <p>
+      I consider myself a fairly capable developer, and I assumed I could pick up new tools without much difficulty.
+      So I started the project by hand — wrote clean classes and services, and kept a clear separation between the layers.
+      I also tried to follow the SOLID principles as closely as I could, which gave me a solid starting point.
+    </p>
+
+    <p>
+      Then I started using Devin's free tier to offload some of the <strong>repetitive, tedious tasks</strong>.
+      Things like asking it to write new endpoints and services based on ones I had already built myself.
+      I felt rather pleased with how I was handling things, because <em>the AI was essentially copying my own work and applying small tweaks</em>.
+      Every now and then we'd go back and forth on how to structure a particular part, but it never went beyond that.
+    </p>
+
+    <p>
+      The trouble began once I got Claude Pro. My reasoning went something like: <em>I've paid twenty dollars, so I'm going to squeeze every last token out of this subscription</em>.
+      I had worked out that I should be using roughly 14% of the weekly limit each day, but since it resets on Fridays, skipping the weekend would leave me 20% a day to spend instead.
+    </p>
+
+    <p>
+      What I hadn't accounted for was just how fast these models are. I'm no expert on the frontend, and I still need practice on the backend, but between all the time spent planning tasks for Claude, there was barely any left for writing code by hand, doing reviews, and everything else that actually makes you a developer.
+      I began to feel like something of a vibe coder, though the code itself stayed decent — not bad at all, considering my own groundwork was built into it.
+    </p>
+
+    <p>
+      My biggest regret, honestly, was letting it design the entire offline-sync system — a SQLite database plus the push/pull API endpoint.
+      I understand the code it wrote, and it's sound, but I wish I had built that one from scratch myself.
+    </p>
+
+    <p>
+      At some point it dawned on me that I needed to slow down. Since Monday I've barely touched the Claude plan, and I do feel a little guilty about it, but I've written a fair amount of code by hand and I'm satisfied with that.
+      I need to find the right balance: on one hand, these models accelerate development enormously; on the other, they produce fairly complex code in which subtle bugs can hide, and on top of that they take away hours of hands-on experience I could otherwise be building up.
+    </p>
+
+    <p>
+      For instance, I once gave Claude a task to write a notifications service, and it slipped in methods for retrieving user IDs among the service's own methods — a clear breach of the single-responsibility principle.
+      Small mistakes like that, which I would never have made myself. These days I hand it a batch of tedious tasks I already know how to do, so it can work without touching the parts I want to handle by hand.
+    </p>
+
+    <p>
+      Fundamentally, my problem is that I code mainly out of passion, but I also want to turn that passion into actual income doing what I enjoy.
+      When I start a project, I sometimes don't finish it — either I get bored, or I get the nagging sense that I'm wasting time because it won't earn money or teach me anything useful.
+    </p>
+
+    <h2>One last month of freedom...</h2>
+
+    <p>
+      The nice thing about being on holiday is having all the time I'd normally spend at school free to divide among several things at once.
+      I can work on projects, exercise, go out with friends, and pursue other interests, all without school hanging over me.
+    </p>
+
+    <p>
+      For what it's worth, I don't hate school in the strict sense of the word. I genuinely enjoy studying. I simply can't stand the Italian school system.
+      It's slow and outdated, and many teachers simply aren't up to the job. Most of what they manage to teach in an hour and a half is something I could learn on my own in ten minutes.
+      We'll often stay on the same concept for an entire lesson, and the vast majority of teachers can't manage a classroom. It frustrates me, because I don't see the point in wasting my time that way.
+    </p>
+
+    <p>
+      And yet I attend a technical institute full of genuinely interesting subjects. I've considered homeschooling, but it isn't exactly looked upon favourably here.
+      What I'll probably end up doing is combining my fourth and fifth years into one, finishing a year early. That would give me an extra year to put towards university, courses, or simply finding a job.
+    </p>
+
+    <p>
+      I already know what most of you are thinking: he sounds like a know-it-all who believes he has it all figured out but actually knows nothing.
+      The thing is, I barely opened a textbook and still came out with an almost perfect report card (I trust you understand what I mean by that).
+    </p>
+
+    <p>
+      Anyway, back to the point: once school starts again, I'll try to use my time more wisely.
+      Last year, with the core subjects, I never had any trouble, and this year, with the specialised subjects — most of which I already know — it should be fairly straightforward.
+      Hopefully the teachers manage to make it enjoyable.
+    </p>
+
+    <h2>Low-level code, side projects and ML</h2>
+
+    <p>
+      Among everything else, these past few days I've been missing a project that's more about learning than delivering. Let me explain what I mean.
+      I'm genuinely happy with what I'm working on, but I'd like to try my hand at something low-level in C++ or Rust, just to properly test my skills in that area.
+      I feel that pull partly for the sheer enjoyment of it, and partly because it's a skill that's slowly fading.
+    </p>
+
+    <p>
+      Even working on the frontend by hand — which I dislike and consider largely pointless — appeals to me, if only to see what I can build on my own.
+      And remember the offline-sync system I mentioned earlier, the one I let Claude design? I'd like to try rebuilding it myself, on something much simpler, without the pressure of an actual outcome — a project that won't serve any purpose other than letting me attempt it.
+    </p>
+
+    <p>
+      I also need to strengthen my Typescript skills, particularly on the backend side.
+      I'm trying to use the weekends I don't spend on the management system to properly enjoy these small side projects and get some distance from the AI.
+    </p>
+
+    <p>
+      For now, the offline-sync side project is at the top of my list, but my mind never really settles: I'd love to build something properly low-level in C/C++ or Rust — a websocket, a VPN, a Redis clone, something along those lines.
+      First, though, I need to spend time actually learning the languages.
+    </p>
+
+    <p>
+      One last thing I'd like to reach eventually, though I'll need to work up to it gradually, is machine learning. I'd like to take a model and modify it, or build my own from scratch.
+      I could technically start now, since I already know Python, but I think reaching that point properly requires a solid grasp of the mathematics behind it first. So far I've covered, or am covering:
+    </p>
+    <ul>
+      <li>Functions and exponential/logarithmic equations</li>
+      <li>Trigonometry (sin, cos, tan)</li>
+      <li>Limits (which I already know well, but want to explore further)</li>
+      <li>Differential calculus — next up</li>
+      <li>Integral calculus and linear algebra — after that</li>
+    </ul>
+    <p>
+      Hopefully, once I've covered all of that reasonably well, I'll finally be able to make sense of the research papers behind ML and the architecture of the models themselves.
+      Especially since, as some argue, the real innovation lies precisely in the plain ML that turns clever-looking models into genuine solutions to real problems.
+    </p>
+
+    <a class="back" href="/blog/en/index.html">← back to index</a>
+    <a href="#" id="theme-toggle" style="margin-left:12px;">light</a>
+  </div>
+<script>
+(function(){
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('theme', t); } catch(e){}
+    var el = document.getElementById('theme-toggle');
+    if (el) el.textContent = t === 'dark' ? 'light' : 'dark';
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    apply(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+    var btn = document.getElementById('theme-toggle');
+    if (btn) btn.addEventListener('click', function(e){
+      e.preventDefault();
+      apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  });
+})();
+</script>
+</body>
+</html>
