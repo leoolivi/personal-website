@@ -182,6 +182,27 @@ export function useDelayedHint(delayMs: number) {
   return visible
 }
 
+// ── Theme (light/dark) ───────────────────────────────────────────────────────
+
+export type Theme = 'light' | 'dark'
+
+export function useTheme() {
+  const [theme, setTheme] = useState<Theme>(() =>
+    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+  )
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    window.localStorage.setItem('theme', theme)
+  }, [theme])
+
+  const toggleTheme = useCallback(() => {
+    setTheme(t => (t === 'dark' ? 'light' : 'dark'))
+  }, [])
+
+  return { theme, toggleTheme }
+}
+
 // ── Hover state helper ───────────────────────────────────────────────────────
 
 export function useHover() {

@@ -18,7 +18,7 @@ export function Badge({ status }: BadgeProps) {
         alignItems: 'center',
         gap: 4,
         padding: '3px 8px',
-        border: `1px solid ${cfg.color}33`,
+        border: `1px solid color-mix(in srgb, ${cfg.color} 20%, transparent)`,
         background: cfg.bg,
         color: cfg.color,
         fontFamily: 'var(--mono)',

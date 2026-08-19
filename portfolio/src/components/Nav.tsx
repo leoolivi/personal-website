@@ -1,11 +1,15 @@
+import { Sun, Moon } from 'lucide-react'
 import { NAV_ITEMS } from '../data'
+import type { Theme } from '../hooks'
 
 interface NavProps {
   activeSection: string
   onHover: (h: boolean) => void
+  theme: Theme
+  onToggleTheme: () => void
 }
 
-export function Nav({ activeSection, onHover }: NavProps) {
+export function Nav({ activeSection, onHover, theme, onToggleTheme }: NavProps) {
   return (
     <nav
       style={{
@@ -18,7 +22,7 @@ export function Nav({ activeSection, onHover }: NavProps) {
         padding: '24px 48px',
         borderBottom: '1px solid var(--border)',
         backdropFilter: 'blur(12px)',
-        background: 'rgba(8,8,8,0.85)',
+        background: 'var(--nav-bg)',
       }}
     >
       <a
@@ -89,7 +93,27 @@ export function Nav({ activeSection, onHover }: NavProps) {
             animation: 'pulse 2s infinite',
           }}
         />
-        Available
+        <span className="hide-mobile">Available</span>
+
+        <button
+          onClick={onToggleTheme}
+          onMouseEnter={() => onHover(true)}
+          onMouseLeave={() => onHover(false)}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: 22,
+            height: 22,
+            marginLeft: 4,
+            background: 'none',
+            border: '1px solid var(--border)',
+            color: 'var(--fg-dim)',
+          }}
+        >
+          {theme === 'dark' ? <Sun size={11} /> : <Moon size={11} />}
+        </button>
       </div>
     </nav>
   )

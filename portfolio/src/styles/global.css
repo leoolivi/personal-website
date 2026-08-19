@@ -1,16 +1,36 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=JetBrains+Mono:wght@300;400;500&family=Barlow:wght@300;400&display=swap');
 
-:root {
+:root,
+:root[data-theme="dark"] {
   --bg: #080808;
   --bg2: #0f0f0f;
   --fg: #e8e4dc;
-  --fg-dim: #4a4742;
+  /* was #4a4742 — ~2.2:1 on --bg, failed AA for body text. Now ~5.7:1. */
+  --fg-dim: #8c8880;
   --accent: #c8f03c;
+  --accent-fg: #080808;
   --accent-dim: rgba(200, 240, 60, 0.1);
   --border: rgba(232, 228, 220, 0.07);
+  --nav-bg: rgba(8, 8, 8, 0.85);
+  --grain-1: rgba(255, 255, 255, 0.013);
+  --grain-2: rgba(255, 255, 255, 0.02);
   --mono: 'JetBrains Mono', monospace;
   --display: 'Barlow Condensed', sans-serif;
   --body: 'Barlow', sans-serif;
+}
+
+:root[data-theme="light"] {
+  --bg: #f7f6f2;
+  --bg2: #eeece5;
+  --fg: #17181a;
+  --fg-dim: #55574f;
+  --accent: #4f6d0a;
+  --accent-fg: #f7f6f2;
+  --accent-dim: rgba(79, 109, 10, 0.1);
+  --border: rgba(23, 24, 26, 0.1);
+  --nav-bg: rgba(247, 246, 242, 0.85);
+  --grain-1: rgba(0, 0, 0, 0.02);
+  --grain-2: rgba(0, 0, 0, 0.03);
 }
 
 *,
@@ -32,8 +52,7 @@ body {
   font-weight: 300;
   cursor: none;
   overflow-x: hidden;
-
-  background-color: #0f1115;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 /* Grain overlay */
@@ -44,8 +63,8 @@ body::before {
   pointer-events: none;
   background: repeating-linear-gradient(
     45deg,
-    rgba(255, 255, 255, 0.013),
-    rgba(255, 255, 255, 0.02) 1px,
+    var(--grain-1),
+    var(--grain-2) 1px,
     transparent 1px,
     transparent 14px
   );

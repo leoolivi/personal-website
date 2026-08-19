@@ -19,12 +19,14 @@ import {
   useKonami,
   useActiveSection,
   useDelayedHint,
+  useTheme,
 } from './hooks'
 
 import { PROJECTS, SKILLS, ROLES, BIRTH_DATE, NAV_ITEMS } from './data'
 
 export default function App() {
   const { pos, ring }         = useMousePosition()
+  const { theme, toggleTheme } = useTheme()
   const [hovering, setHovering] = useState(false)
   const role                  = useTypewriter(ROLES, 75, 2200)
   const liveAge               = useLiveAge(BIRTH_DATE)
@@ -95,7 +97,12 @@ export default function App() {
       }
 
       {/* ── Nav ── */}
-      <Nav activeSection={activeSection} onHover={setHovering} />
+      <Nav
+        activeSection={activeSection}
+        onHover={setHovering}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
       {/* ════════════════════════════════ HERO ══════════════════════════════ */}
       <section
@@ -121,7 +128,7 @@ export default function App() {
             fontWeight: 900,
             fontSize: 'clamp(180px, 28vw, 400px)',
             color: 'transparent',
-            WebkitTextStroke: '1px rgba(232,228,220,0.03)',
+            WebkitTextStroke: '1px color-mix(in srgb, var(--fg) 3%, transparent)',
             lineHeight: 1,
             userSelect: 'none',
             pointerEvents: 'none',
@@ -241,7 +248,7 @@ export default function App() {
                 gap: 10,
                 padding: '13px 26px',
                 background: 'var(--accent)',
-                color: '#080808',
+                color: 'var(--accent-fg)',
                 fontFamily: 'var(--display)',
                 fontWeight: 700,
                 fontSize: '0.82rem',
@@ -472,7 +479,7 @@ export default function App() {
               gap: 10,
               padding: '13px 26px',
               background: 'var(--accent)',
-              color: '#080808',
+              color: 'var(--accent-fg)',
               fontFamily: 'var(--display)',
               fontWeight: 700,
               fontSize: '0.82rem',
