@@ -18,7 +18,7 @@ const LANGS = {
   en: {
     dir: 'en',
     lang: 'en',
-    switchHref: '../it',
+    switchHref: '/blog/it',
     switchLabel: 'switch to italian',
     siteTitle: 'My Logs',
     tagline: 'my devlog — code, idea, stuff that almost works',
@@ -37,7 +37,7 @@ const LANGS = {
   it: {
     dir: 'it',
     lang: 'it',
-    switchHref: '../en',
+    switchHref: '/blog/en',
     switchLabel: 'switch to english',
     siteTitle: 'I miei Log',
     tagline: 'devlog di Leonardo Olivieri — codice, hardware, cose che quasi funzionano',
@@ -84,7 +84,7 @@ function readPosts(postsDir) {
   return posts;
 }
 
-function renderEntry(p) {
+function renderEntry(cfg, p) {
   const tags = p.tags
     .split(',')
     .map(t => t.trim())
@@ -94,7 +94,7 @@ function renderEntry(p) {
 
   return `    <article class="entry">
       <div class="entry-date">${p.date}</div>
-      <h2><a href="posts/${p.file}">${p.title}</a></h2>
+      <h2><a href="/blog/${cfg.dir}/posts/${p.file}">${p.title}</a></h2>
       <p class="excerpt">${p.excerpt}</p>
       <div class="tags">${tags}</div>
     </article>`;
@@ -107,15 +107,15 @@ function renderIndex(cfg, items) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${cfg.siteTitle}</title>
-<link rel="stylesheet" href="../style.css">
-<link rel="icon" href="../favicon.svg" />
+<link rel="stylesheet" href="/blog/style.css">
+<link rel="icon" href="/blog/favicon.svg" />
 </head>
 <body>
   <header>
     <h1>${cfg.siteTitle}</h1>
     <p class="tagline">${cfg.tagline}</p>
     <nav>
-      <a href="index.html">${cfg.nav.home}</a>
+      <a href="/blog/${cfg.dir}/index.html">${cfg.nav.home}</a>
       <a href="${cfg.switchHref}">${cfg.switchLabel}</a>
       <a href="${cfg.portfolioHref}">${cfg.nav.portfolio}</a>
       <a href="https://github.com/leoolivi" target="_blank" rel="noopener">${cfg.nav.github}</a>
@@ -146,7 +146,7 @@ function renderPostTemplate(cfg) {
 <meta name="post-draft" content="${t.draft}">
 
 <title>${t.title} ${t.titleSuffix}</title>
-<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="/blog/style.css">
 </head>
 <body>
   <div class="post-body">
@@ -155,7 +155,7 @@ function renderPostTemplate(cfg) {
 
     <p>Contenuto del post...</p>
 
-    <a class="back" href="../index.html">${t.backLabel}</a>
+    <a class="back" href="/blog/${cfg.dir}/index.html">${t.backLabel}</a>
   </div>
 </body>
 </html>
@@ -167,7 +167,7 @@ function buildIndex(cfg) {
   const output = path.join(__dirname, cfg.dir, 'index.html');
 
   const posts = readPosts(postsDir);
-  const items = posts.map(renderEntry).join('\n\n');
+  const items = posts.map(p => renderEntry(cfg, p)).join('\n\n');
 
   fs.writeFileSync(output, renderIndex(cfg, items));
   console.log(`✓ ${cfg.dir}/index.html rigenerato con ${posts.length} post.`);
