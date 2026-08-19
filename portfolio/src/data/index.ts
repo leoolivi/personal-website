@@ -101,8 +101,8 @@ export const SKILLS: Skill[] = [
 export const STATUS_CONFIG: Record<ProjectStatus, StatusConfig> = {
   live: {
     label: 'Live',
-    color: '#c8f03c',
-    bg: 'rgba(200,240,60,0.1)',
+    color: 'var(--accent)',
+    bg: 'var(--accent-dim)',
     icon: CheckCircle2,
   },
   private: {

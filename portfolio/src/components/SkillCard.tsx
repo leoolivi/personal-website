@@ -19,7 +19,7 @@ export function SkillCard({ category, comment, icon: Icon, items, delay }: Skill
         style={{
           padding: 40,
           border: `1px solid ${hovered ? 'var(--accent)' : 'var(--border)'}`,
-          background: hovered ? 'rgba(200,240,60,0.02)' : 'var(--bg2)',
+          background: hovered ? 'color-mix(in srgb, var(--accent) 4%, var(--bg2))' : 'var(--bg2)',
           transition: 'border-color 0.3s, background 0.3s',
           height: '100%',
         }}
