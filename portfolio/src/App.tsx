@@ -74,14 +74,18 @@ export default function App() {
             bottom: 24,
             left: 48,
             zIndex: 100,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '8px 14px',
+            background: 'var(--nav-bg)',
+            backdropFilter: 'blur(12px)',
+            border: '1px solid var(--border)',
             fontFamily: 'var(--mono)',
             fontSize: '0.55rem',
             color: 'var(--fg-dim)',
             letterSpacing: '0.1em',
             animation: 'slideIn 0.5s forwards',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
           }}
         >
           <TerminalIcon size={10} color="var(--accent)" />
