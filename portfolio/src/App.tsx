@@ -432,6 +432,63 @@ export default function App() {
         </div>
       </section>
 
+      {/* ════════════════════════════════ BLOG ══════════════════════════════ */}
+      <section
+        id="blog"
+        style={{ background: 'var(--bg)', borderTop: '1px solid var(--border)' }}
+      >
+        <SectionHeader num="04" title="Devlog" />
+
+        <div
+          className="reveal"
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            flexWrap: 'wrap',
+            gap: 32,
+          }}
+        >
+          <p
+            style={{
+              fontFamily: 'var(--body)',
+              fontSize: '0.9rem',
+              lineHeight: 1.8,
+              color: 'var(--fg-dim)',
+              maxWidth: 480,
+            }}
+          >
+            I write about what I'm building along the way — code, ideas,
+            things that almost work. No polish, just notes from the process.
+          </p>
+
+          <a
+            href="/blog/en/"
+            onMouseEnter={hoverOn}
+            onMouseLeave={hoverOff}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 10,
+              padding: '13px 26px',
+              background: 'var(--accent)',
+              color: '#080808',
+              fontFamily: 'var(--display)',
+              fontWeight: 700,
+              fontSize: '0.82rem',
+              letterSpacing: '0.15em',
+              textTransform: 'uppercase',
+              clipPath:
+                'polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))',
+              transition: 'gap 0.2s',
+              flexShrink: 0,
+            }}
+          >
+            Read the Devlog <ArrowUpRight size={14} />
+          </a>
+        </div>
+      </section>
+
       {/* ════════════════════════════════ CONTACT ══════════════════════════ */}
       <section
         id="contact"
@@ -444,7 +501,7 @@ export default function App() {
           justifyContent: 'center',
         }}
       >
-        <SectionHeader num="04" title="Contact" />
+        <SectionHeader num="05" title="Contact" />
 
         <div className="reveal">
           <div

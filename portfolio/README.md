@@ -61,16 +61,8 @@ src/
 
 ## 🚀 Getting Started
 
-```bash
-git clone https://github.com/your-username/portfolio
-cd portfolio
-npm install
-npm run dev
-```
-
-```bash
-npm run build   # production build
-```
+This project lives inside the unified `personal-site` repo — see the root
+`README.md` for install/dev/build/deploy commands.
 
 ---
 
@@ -93,12 +85,6 @@ export const ROLES: string[] = [...]
 ```
 
 Contact links and email are in the Contact section of `src/App.tsx`.
-
----
-
-## ☁️ Deploy
-
-Push to GitHub, import on [vercel.com](https://vercel.com) — Vite is auto-detected, no config needed.
 
 ---
 

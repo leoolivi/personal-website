@@ -145,5 +145,6 @@ export const NAV_ITEMS = [
   { id: 'projects', label: 'Work' },
   { id: 'about',    label: 'About' },
   { id: 'skills',   label: 'Stack' },
+  { id: 'blog',     label: 'Blog' },
   { id: 'contact',  label: 'Contact' },
 ]
