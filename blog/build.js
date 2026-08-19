@@ -55,6 +55,41 @@ const LANGS = {
   }
 };
 
+// Imposta data-theme PRIMA del paint (localStorage, poi prefers-color-scheme).
+// Stessa chiave 'theme' del portfolio: passando da /blog a / (o viceversa)
+// il tema scelto resta coerente, perché è lo stesso dominio/localStorage.
+const THEME_INIT_SCRIPT = `<script>
+(function(){
+  try{
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.documentElement.dataset.theme = t;
+  } catch(e){}
+})();
+</script>`;
+
+// Aggancia il link [dark]/[light] nella nav: mostra la modalità su cui si passerebbe cliccando.
+const THEME_TOGGLE_SCRIPT = `<script>
+(function(){
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('theme', t); } catch(e){}
+    var el = document.getElementById('theme-toggle');
+    if (el) el.textContent = t === 'dark' ? 'light' : 'dark';
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    apply(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+    var btn = document.getElementById('theme-toggle');
+    if (btn) btn.addEventListener('click', function(e){
+      e.preventDefault();
+      apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  });
+})();
+</script>`;
+
 function getMeta(html, name) {
   // richiede virgolette doppie (come nel template): un apostrofo dentro
   // al contenuto (es. "d'accordo") non deve troncare il match.
@@ -106,6 +141,7 @@ function renderIndex(cfg, items) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+${THEME_INIT_SCRIPT}
 <title>${cfg.siteTitle}</title>
 <link rel="stylesheet" href="/blog/style.css">
 <link rel="icon" href="/blog/favicon.svg" />
@@ -119,12 +155,14 @@ function renderIndex(cfg, items) {
       <a href="${cfg.switchHref}">${cfg.switchLabel}</a>
       <a href="${cfg.portfolioHref}">${cfg.nav.portfolio}</a>
       <a href="https://github.com/leoolivi" target="_blank" rel="noopener">${cfg.nav.github}</a>
+      <a href="#" id="theme-toggle">light</a>
     </nav>
   </header>
 
   <main>
 ${items}
   </main>
+${THEME_TOGGLE_SCRIPT}
 </body>
 </html>
 `;
@@ -137,6 +175,7 @@ function renderPostTemplate(cfg) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+${THEME_INIT_SCRIPT}
 
 <!-- ${t.metaComment} -->
 <meta name="post-title" content="${t.title}">
@@ -156,7 +195,9 @@ function renderPostTemplate(cfg) {
     <p>Contenuto del post...</p>
 
     <a class="back" href="/blog/${cfg.dir}/index.html">${t.backLabel}</a>
+    <a href="#" id="theme-toggle" style="margin-left:12px;">light</a>
   </div>
+${THEME_TOGGLE_SCRIPT}
 </body>
 </html>
 `;

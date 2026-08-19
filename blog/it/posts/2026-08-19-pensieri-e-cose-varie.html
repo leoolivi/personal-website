@@ -3,6 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.documentElement.dataset.theme = t;
+  } catch(e){}
+})();
+</script>
 
 <!-- questi 4 meta tag sono letti da build.js: compilali e basta -->
 <meta name="post-title" content="Pensieri e cose varie">
@@ -47,6 +58,25 @@
 
 
     <a class="back" href="/blog/it/index.html">← torna all'indice</a>
+    <a href="#" id="theme-toggle" style="margin-left:12px;">light</a>
   </div>
+<script>
+(function(){
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('theme', t); } catch(e){}
+    var el = document.getElementById('theme-toggle');
+    if (el) el.textContent = t === 'dark' ? 'light' : 'dark';
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    apply(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+    var btn = document.getElementById('theme-toggle');
+    if (btn) btn.addEventListener('click', function(e){
+      e.preventDefault();
+      apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  });
+})();
+</script>
 </body>
 </html>

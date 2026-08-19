@@ -7,9 +7,10 @@
   --fg: #e8e4dc;
   /* was #4a4742 — ~2.2:1 on --bg, failed AA for body text. Now ~5.7:1. */
   --fg-dim: #8c8880;
-  --accent: #c8f03c;
+  /* stesso azzurro del devlog (blog/style.css --accent, tema dark) */
+  --accent: #3ad1cc;
   --accent-fg: #080808;
-  --accent-dim: rgba(200, 240, 60, 0.1);
+  --accent-dim: rgba(58, 209, 204, 0.1);
   --border: rgba(232, 228, 220, 0.07);
   --nav-bg: rgba(8, 8, 8, 0.85);
   --grain-1: rgba(255, 255, 255, 0.013);
@@ -24,9 +25,10 @@
   --bg2: #eeece5;
   --fg: #17181a;
   --fg-dim: #55574f;
-  --accent: #4f6d0a;
+  /* stesso azzurro del devlog (blog/style.css --accent, tema light) */
+  --accent: #1a708f;
   --accent-fg: #f7f6f2;
-  --accent-dim: rgba(79, 109, 10, 0.1);
+  --accent-dim: rgba(26, 112, 143, 0.1);
   --border: rgba(23, 24, 26, 0.1);
   --nav-bg: rgba(247, 246, 242, 0.85);
   --grain-1: rgba(0, 0, 0, 0.02);
